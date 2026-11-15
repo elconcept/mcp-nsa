@@ -498,15 +498,11 @@ function formatJudgment(d: JudgmentDetail): string {
     }
     lines.push("", `URL        : ${BASE_URL}/doc/${d.doc_id}`);
     if (d.text) {
-        const preview = d.text.slice(0, 2000);
         lines.push(
             "",
-            `--- Tresc (pierwsze 2000 znakow z ${d.text.length} lacznie) ---`,
-            preview,
+            `--- Pelna tresc (${d.text.length} znakow) ---`,
+            d.text,
         );
-        if (d.text.length > 2000) {
-            lines.push(`[...] Skrocono. Pelna tresc: ${BASE_URL}/doc/${d.doc_id}`);
-        }
     }
     return lines.join("\n");
 }
@@ -527,7 +523,7 @@ const INSTRUCTIONS = `Ten serwer MCP udostepnia orzecznictwo polskich sadow admi
 2. \`search\` - po slowach kluczowych (query: 'RODO art 6', 'tajemnica skarbowa'), sadzie, zakresie dat (dateFrom/dateTo, YYYY-MM-DD). CBOSA zwraca 10 wynikow na strone - paginacja przez pageNumber. Top-5 pelnych metadanych pobierane od razu.
 
 ### Pelny tekst
-3. \`get_judgment\` - po doc_id (10-znakowy hex z URL CBOSA) zwraca sentencje + uzasadnienie (pierwsze 2000 znakow).
+3. \`get_judgment\` - po doc_id (10-znakowy hex z URL CBOSA) zwraca sentencje + pelna tresc uzasadnienia.
 
 ## Twarde ograniczenia
 
@@ -620,7 +616,7 @@ const TOOLS = [
         description:
             "Pobiera pelne orzeczenie z CBOSA po jego doc_id (10-znakowy hex). " +
             "Zwraca metadane (sygnatura, sad, data, sklad, hasla tematyczne, " +
-            "podstawe prawna, typ orzeczenia) + pierwsze 2000 znakow tresci " +
+            "podstawe prawna, typ orzeczenia) + pelna tresc orzeczenia " +
             "(sentencja + uzasadnienie). doc_id pochodzi z wynikow narzedzia 'search'.",
         inputSchema: {
             type: "object",
